@@ -29,3 +29,13 @@ npm test
 ```
 
 The test renders both boards in memory with tscircuit, checks the matrix and header connections, and verifies that no copper traces or vias were created.
+
+## Assembled 3D view
+
+Run `tsci dev`, select either board file and open **3D**. The models are authored in TypeScript and passed to tscircuit as embedded GLB data via each component's `cadModel`. There are no model downloads or external CAD applications required.
+
+- `Key.ts` models the socket, switch housing, stem, low-profile cap and illustrative legend as one assembly per key. The yellow middle thumb key marks the same position on each half.
+- `Modules.ts` models the nice!nano v2, terminals, left OLED and right 43 × 40 mm touch surface. Display graphics are static.
+- `Solid.ts` builds the geometry in footprint-local millimetres. The switch and cap rotate together with their PCB footprint.
+
+These visual models approximate part dimensions. The overhanging display and touchpad need mechanical support. The scene omits batteries, wiring, case and plate. Verify clearances against real hardware before making a prototype.

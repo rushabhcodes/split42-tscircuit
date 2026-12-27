@@ -1,3 +1,4 @@
+import { keyModel } from "./Key"
 import React from "react"
 
 export type Hand = "left" | "right"
@@ -45,7 +46,7 @@ export function Matrix({ hand }: { hand: Hand }) {
     return (
       <React.Fragment key={id}>
         <chip name={`SW${id}`} pcbX={x} pcbY={y} pcbRotation={tilt}
-          footprint={chocSocket()}
+          footprint={chocSocket()} cadModel={keyModel(hand, i)}
           connections={{ pin1: `net.COL${col}`, pin2: junction }} />
         <diode name={`D${id}`} layer="bottom" footprint="sod323"
           pcbX={x + 6 * Math.sin(angle)} pcbY={y - 6 * Math.cos(angle)}

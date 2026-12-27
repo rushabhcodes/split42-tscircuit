@@ -14,6 +14,20 @@ for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
   assert.equal(data.filter(e => e.type === "pcb_board").length, 1)
   assert.equal(data.filter(e => e.type === "pcb_trace" || e.type === "pcb_via").length, 0)
   assert.equal(data.filter(e => e.type === "pcb_hole").length, 89)
+  const models = data.filter(e => e.type === "cad_component" && e.model_glb_url)
+  assert.equal(models.length, 25)
+  for (const model of models) {
+    if (model.type !== "cad_component") continue
+    const bytes = Buffer.from(model.model_glb_url!.split(",")[1], "base64")
+    assert.equal(bytes.toString("ascii", 0, 4), "glTF")
+    assert.equal(bytes.readUInt32LE(8), bytes.length)
+    const gltf = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)))
+    assert(gltf.meshes[0].primitives.length >= 2)
+    const pcb = data.find(e => e.type === "pcb_component" && e.pcb_component_id === model.pcb_component_id)
+    assert(pcb?.type === "pcb_component")
+    assert.equal(model.position.x, pcb.footprint_origin?.x)
+    assert.equal(model.position.y, pcb.footprint_origin?.y)
+  }
   const links = new Set(data.filter(e => e.type === "source_trace").map(e => e.display_name))
   function expect(part: string, pin: string, signal: string) {
     const link = `.${part} > .${pin} to net.${signal}`
