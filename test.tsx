@@ -23,9 +23,6 @@ function checkSpacing(hand: Hand) {
       assert(separated, "Overlapping cap at " + key.x + "," + key.y)
     }
   }
-  const inner = keys[24]
-  const padBottom = 23.05 - 5 - 20
-  assert(inner.y + 8.55 < padBottom)
 }
 
 import Left from "./left.board"
@@ -52,9 +49,24 @@ for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
     const gltf = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)))
     assert(gltf.meshes[0].primitives.length >= 2)
     const pcb = data.find(e => e.type === "pcb_component" && e.pcb_component_id === model.pcb_component_id)
-    assert(pcb?.type === "pcb_component")
+    if (pcb?.type !== "pcb_component") throw new Error("Missing model footprint")
     assert.equal(model.position.x, pcb.footprint_origin?.x)
     assert.equal(model.position.y, pcb.footprint_origin?.y)
+    const part = data.find(e => e.type === "source_component" && e.source_component_id === model.source_component_id)
+    if (part?.type === "source_component" && part.name === "J1") {
+      const { min, max } = gltf.accessors[0]
+      const innerKey = positions(hand as Hand)[24]
+      assert(model.position.y + min[1] > innerKey.y + 8.55)
+      if (hand === "left") {
+        const controller = data.find(e => e.type === "source_component" && e.name === "U1")
+        if (controller?.type !== "source_component") throw new Error("Missing controller")
+        const nano = models.find(e => e.type === "cad_component" && e.source_component_id === controller.source_component_id)
+        if (nano?.type !== "cad_component") throw new Error("Missing controller model")
+        assert.equal(model.position.x, nano.position.x)
+        assert(max[1] - min[1] > 2 * (max[0] - min[0]), "OLED should be portrait")
+        assert(model.position.y + max[1] < nano.position.y + 15.55 - 7.5/2, "Keep USB clear")
+      }
+    }
   }
   const links = new Set(data.filter(e => e.type === "source_trace").map(e => e.display_name))
   function expect(part: string, pin: string, signal: string) {

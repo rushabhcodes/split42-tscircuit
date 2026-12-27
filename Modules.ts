@@ -57,22 +57,24 @@ export function nano(hand: Hand) {
 
 export function oled() {
   const m = new Solid()
-  pins(m,4,0,0,6)
-  // Shift the display toward the split to clear the adjacent keycaps.
-  const x = 4.5
-  m.box("17465a",x,-5.8,6,31.8,14.2,1.3,1.1)
-  m.box(plastic,x,-6.8,7.3,30.2,10.5,1.2,.8)
-  m.box(glass,x,-6.8,8.5,27.4,8.2,.18,.64)
-  // A static layer number with link bars and a battery gauge.
-  for(const y of [-4.7,-6.8,-8.9]) m.box(cyan,x-10,y,8.69,2.85,.48,.06)
-  m.box(cyan,x-8.8,-5.75,8.69,.44,2.1,.06)
-  m.box(cyan,x-11.2,-7.85,8.69,.44,2.1,.06)
-  m.box(cyan,x-6.7,-6.8,8.69,.48,4.5,.06)
-  for(let i=0;i<4;i++) m.box(cyan,x-2+i*1.22,-8.5+i*.5,8.69,.83,1+i,.06)
-  m.box(cyan,x+8.8,-6.8,8.69,5.5,3.05,.06)
-  m.box(glass,x+8.8,-6.8,8.75,4.85,2.4,.06)
-  m.box(cyan,x+8.2,-6.8,8.81,3.1,1.72,.06)
-  m.box(cyan,x+11.8,-6.8,8.69,.55,1.35,.06)
+  // Portrait module on a tall four-pin socket. J1 is the short edge
+  // nearest the thumbs. The display spans the controller toward USB.
+  pins(m,4,0,0,9.5)
+  m.box("17465a",0,14.4,9.5,14.2,31.8,1.3,1.1)
+  m.box(plastic,0,15.7,10.8,11.8,28.3,1.2,.8)
+  m.box(glass,0,15.7,12,8.2,27.4,.18,.64)
+  // Upright status graphics on the portrait screen.
+  const z=12.19
+  for (const y of [21,25]) m.box(cyan,-1.45,y,z,2.4,.44,.06)
+  for (const x of [-2.45,-.45]) m.box(cyan,x,23,z,.44,4,.06)
+  m.box(cyan,1.8,23,z,.48,4.4,.06)
+  m.box(cyan,1.8,21,z,2.1,.44,.06)
+  m.stroke(cyan,1,24.25,z,.8,.75,.42)
+  for(let i=0;i<4;i++) m.box(cyan,-1.95+i*1.3,14+i*.5,z,.83,1+i,.06)
+  m.box(cyan,0,7.2,z,5.5,3.05,.06)
+  m.box(glass,0,7.2,z+.06,4.85,2.4,.06)
+  m.box(cyan,-.6,7.2,z+.12,3.1,1.72,.06)
+  m.box(cyan,3,7.2,z,.55,1.35,.06)
   return m.model()
 }
 

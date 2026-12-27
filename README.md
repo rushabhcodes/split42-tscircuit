@@ -32,6 +32,8 @@ ROW4/COL0 is unused. Firmware needs a 5 × 6 scan matrix per side and a matching
 | J2 | Battery leads | Cell positive, GND |
 | J3 | External power switch | Cell positive, controller RAW |
 
+The left OLED stands vertically over the nice!nano, with J1 at the thumb end. The model assumes a 9.5 mm socket height. The USB-C connector remains exposed. Check the real socket height, pin order and support before assembly.
+
 Opening the external switch isolates the cell from the charger. Verify socket dimensions, module orientation, antenna clearance and battery polarity before building hardware.
 
 ## Test
