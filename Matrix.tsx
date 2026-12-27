@@ -10,7 +10,7 @@ const thumbs = [
   { x: 45, y: -41, tilt: -24 },
 ]
 
-function positions(hand: Hand) {
+export function positions(hand: Hand) {
   const mirror = hand === "left" ? 1 : -1
   const fingers = [0, 1, 2].flatMap(row =>
     heights.map((top, col) => ({

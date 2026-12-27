@@ -60,6 +60,24 @@ export class Solid {
     this.loft(color,x+dx/2,y+dy/2,[[z,w,thickness,0],[z+.055,w,thickness,0]],Math.atan2(dy,dx))
   }
 
+  // Horizontal trapezoid for a plate strip, ordered counter-clockwise.
+  prism(color: string, outline: [number,number][], z: number, height: number) {
+    const indices = this.groups.get(color) ?? []
+    this.groups.set(color,indices)
+    const base=this.xyz.length/3
+    for (const level of [z,z+height]) {
+      for (const [x,y] of outline) this.xyz.push(x,y,level)
+    }
+    const n=outline.length
+    for (let i=1;i<n-1;i++) {
+      indices.push(base,base+i+1,base+i,base+n,base+n+i,base+n+i+1)
+    }
+    for(let i=0;i<n;i++) {
+      const a=base+i,b=base+(i+1)%n
+      indices.push(a,b,b+n,a,b+n,a+n)
+    }
+  }
+
   // One embedded GLB per footprint. No filesystem or model CDN required.
   model() {
     const coords = new Float32Array(this.xyz)
@@ -68,6 +86,7 @@ export class Solid {
       min[i%3]=Math.min(min[i%3],n)
       max[i%3]=Math.max(max[i%3],n)
     })
+    if (coords.length/3 > 65535) throw new Error("Model exceeds 16-bit index range")
     const groups = Array.from(this.groups)
     const faces = new Uint16Array(groups.flatMap(([,indices]) => indices))
     const byteLength = coords.byteLength + faces.byteLength

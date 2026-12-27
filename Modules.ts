@@ -1,3 +1,5 @@
+import { addFrame } from "./Frame"
+import type { Hand } from "./Matrix"
 import { Solid } from "./Solid"
 
 const gold = "e3ae47"
@@ -19,8 +21,9 @@ export function terminal() {
   return m.model()
 }
 
-export function nano() {
+export function nano(hand: Hand) {
   const m = new Solid()
+  addFrame(m,hand)
   // Component side up. The USB receptacle projects over the north edge.
   m.box("232e39",0,0,3.5,18,35,1.45,1.1)
   for (const x of [-7.62,7.62]) {

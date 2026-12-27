@@ -29,7 +29,7 @@ export function Electronics({ hand }: { hand: Hand }) {
     "COL2", "COL3", "COL4", "COL5", "", "",
   ]
   return <>
-    <chip name="U1" cadModel={nano()} pcbX={x} pcbY={25} {...header(controller, 2)} />
+    <chip name="U1" cadModel={nano(hand)} pcbX={x} pcbY={25} {...header(controller, 2)} />
     <chip name="J1" cadModel={trackpad ? touchpad() : oled()} pcbX={x} pcbY={4} {...header(bus)} />
     <chip name="J2" cadModel={terminal()} pcbX={x} pcbY={-5} {...header(["CELL", "GND"])} />
     <chip name="J3" cadModel={terminal()} pcbX={x} pcbY={-14} {...header(["CELL", "RAW"])} />

@@ -37,5 +37,6 @@ Run `tsci dev`, select either board file and open **3D**. The models are authore
 - `Key.ts` models the socket, switch housing, stem, low-profile cap and illustrative legend as one assembly per key. The yellow middle thumb key marks the same position on each half.
 - `Modules.ts` models the nice!nano v2, terminals, left OLED and right 43 × 40 mm touch surface. Display graphics are static.
 - `Solid.ts` builds the geometry in footprint-local millimetres. The switch and cap rotate together with their PCB footprint.
+- `Frame.ts` shares the PCB perimeter, switch coordinates and five mounting points with the 3D plate stack. The FR4 switch plate, smoked acrylic-style base, brass standoffs and rubber feet draw on the [Lily58 Pro kit](https://keebd.com/products/lily58-pro-keyboard-kit). The geometry is specific to this 42-key layout.
 
-These visual models approximate part dimensions. The overhanging display and touchpad need mechanical support. The scene omits batteries, wiring, case and plate. Verify clearances against real hardware before making a prototype.
+These visual models approximate part dimensions. The overhanging display and touchpad need mechanical support. The plate stack is for visualization only. The scene omits batteries, wiring and an outer enclosure. Verify clearances against real hardware before making a prototype.
