@@ -1,0 +1,20 @@
+{
+  "name": "split42-tscircuit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx test.tsx"
+  },
+  "devDependencies": {
+    "@tscircuit/copper-pour-solver": "^0.0.77",
+    "@tscircuit/core": "^0.0.2559",
+    "@tscircuit/infer-cable-insertion-point": "^0.0.5",
+    "@tscircuit/miniflex": "^0.0.4",
+    "@tscircuit/soup-util": "^0.0.41",
+    "circuit-json-to-gltf": "^0.0.169",
+    "minicssgrid": "^0.0.9",
+    "react": "^19.3.1",
+    "spicey": "^0.0.14",
+    "tsx": "^4.23.16"
+  }
+}
