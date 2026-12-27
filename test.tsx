@@ -1,10 +1,38 @@
 import React from "react"
 import assert from "node:assert/strict"
 import { Circuit } from "@tscircuit/core"
+import { positions, type Hand } from "./Matrix"
+
+// Project the rotated keycap outlines onto both pairs of local axes.
+function checkSpacing(hand: Hand) {
+  const keys = positions(hand)
+  assert.equal(keys.length, 29)
+  assert.equal(new Set(keys.map(k => [k.row, k.col].join(","))).size, 29)
+  function axes(degrees: number) {
+    const a = degrees * Math.PI / 180
+    return [[Math.cos(a), Math.sin(a)], [-Math.sin(a), Math.cos(a)]]
+  }
+  for (const [i, key] of keys.entries()) {
+    for (const other of keys.slice(i+1)) {
+      const separated = [...axes(key.tilt), ...axes(other.tilt)].some(([u,v]) => {
+        const radius = (tilt: number) => axes(tilt).reduce((sum,[x,y],j) =>
+          sum + Math.abs(u*x + v*y) * [8.8,8.55][j], 0)
+        return Math.abs((key.x-other.x)*u + (key.y-other.y)*v) >
+          radius(key.tilt) + radius(other.tilt)
+      })
+      assert(separated, "Overlapping cap at " + key.x + "," + key.y)
+    }
+  }
+  const inner = keys[24]
+  const padBottom = 23.05 - 5 - 20
+  assert(inner.y + 8.55 < padBottom)
+}
+
 import Left from "./left.board"
 import Right from "./right.board"
 
 for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
+  checkSpacing(hand as Hand)
   const circuit = new Circuit()
   circuit.schematicDisabled = true
   circuit.add(<Board />)
@@ -13,9 +41,9 @@ for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
   assert.deepEqual(data.filter(e => e.type.endsWith("_error")).map(e => e.message), [])
   assert.equal(data.filter(e => e.type === "pcb_board").length, 1)
   assert.equal(data.filter(e => e.type === "pcb_trace" || e.type === "pcb_via").length, 0)
-  assert.equal(data.filter(e => e.type === "pcb_hole").length, 89)
+  assert.equal(data.filter(e => e.type === "pcb_hole").length, 121)
   const models = data.filter(e => e.type === "cad_component" && e.model_glb_url)
-  assert.equal(models.length, 25)
+  assert.equal(models.length, 33)
   for (const model of models) {
     if (model.type !== "cad_component") continue
     const bytes = Buffer.from(model.model_glb_url!.split(",")[1], "base64")
@@ -33,13 +61,13 @@ for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
     const link = `.${part} > .${pin} to net.${signal}`
     assert(links.delete(link), link)
   }
-  for (let n = 1; n <= 21; n++) {
-    expect("SW" + n, "pin1", "COL" + (n <= 18 ? (n - 1) % 6 : n - 16))
+  for (let n = 1; n <= 29; n++) {
+    expect("SW" + n, "pin1", "COL" + (n <= 24 ? (n - 1) % 6 : n - 24))
     expect("SW" + n, "pin2", "KEY_" + n)
     expect("D" + n, "anode", "KEY_" + n)
     expect("D" + n, "cathode", "ROW" + Math.floor((n - 1) / 6))
   }
-  for (let i = 0; i < 4; i++) expect("U1", "pin" + (7 + i), "ROW" + i)
+  for (let i = 0; i < 5; i++) expect("U1", "pin" + (7 + i), "ROW" + i)
   for (let i = 0; i < 6; i++) expect("U1", "pin" + (17 + i), "COL" + i)
   const bus = ["SDA", "SCL", "VCC", "GND"]
   if (hand === "right") bus.push("RDY")
@@ -52,5 +80,5 @@ for (const [hand, Board] of Object.entries({ left: Left, right: Right })) {
   expect("J3", "pin1", "CELL")
   expect("J3", "pin2", "RAW")
   assert.equal(links.size, 0)
-  console.log(hand, "passed placement and net checks, 21 keys, zero copper traces or vias")
+  console.log(hand, "passed placement and net checks, 29 keys, zero copper traces or vias")
 }

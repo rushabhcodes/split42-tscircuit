@@ -1,4 +1,4 @@
-import { positions, type Hand } from "./Matrix"
+import { pitch, positions, type Hand } from "./Matrix"
 import type { Solid } from "./Solid"
 
 type XY = [number,number]
@@ -7,10 +7,10 @@ export function frameLayout(hand: Hand) {
   const direction=hand==="left" ? 1 : -1
   const mirror=([x,y]: number[]) => ({x:x*direction,y})
   const outline=[
-    [-75,31],[-71,35],[-39,35],[-12,44],[64,44],[68,40],
-    [68,-42],[55,-56],[36,-56],[13,-46],[-9,-44],[-17,-28],[-71,-28],[-75,-24],
+    [-75,31+pitch],[-71,35+pitch],[-39,35+pitch],[-12,44+pitch],[64,44+pitch],[68,40+pitch],
+    [68,-42],[55,-56],[36,-56],[13,-46],[-26,-44],[-33,-28],[-71,-28],[-75,-24],
   ].map(mirror)
-  const mounts=[[-53.475,14],[-53.475,-5],[22.725,19],[22.725,0],[62,-29]].map(mirror)
+  const mounts=[[-53.475,14+pitch],[-53.475,-5],[22.725,19+pitch],[22.725,0],[62,-29]].map(mirror)
   return {outline,mounts}
 }
 
@@ -40,7 +40,7 @@ function plate(m: Solid, contours: XY[][], color: string, z: number, h: number) 
 export function addFrame(m: Solid, hand: Hand) {
   const sign=hand==="left"?1:-1
   const {outline,mounts}=frameLayout(hand)
-  const local=(x:number,y:number): XY=>[x-sign*54,y-25]
+  const local=(x:number,y:number): XY=>[x-sign*54,y-25-pitch]
   const perimeter=outline.map(p=>local(p.x,p.y))
   const holes=mounts.map(p=>Array.from({length:12},(_,i)=>{
     const angle=i*Math.PI/6
@@ -51,7 +51,7 @@ export function addFrame(m: Solid, hand: Hand) {
     return [[-7,-7],[7,-7],[7,7],[-7,7]].map(([u,v])=>
       local(x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a)))
   })
-  const bay=[[42,-20],[65,-20],[65,40],[42,40]].map(([x,y])=>local(sign*x,y))
+  const bay=[[42,-20],[65,-20],[65,40],[42,40]].map(([x,y])=>local(sign*x,y+pitch))
   plate(m,[perimeter,...holes,...windows,bay],"252e3a",1.2,1.4)
   plate(m,[perimeter,...holes],"566775",-5.8,2)
   for(const p of mounts) {
@@ -61,7 +61,7 @@ export function addFrame(m: Solid, hand: Hand) {
     m.box("ebbd65",x,y,2.6,3.85,3.85,.55,1.9)
     m.box("4a3926",x,y,3.15,1.65,1.65,.04,.45)
   }
-  for(const [x,y] of [[-67,28],[-67,-21],[57,35],[49,-45]]) {
+  for(const [x,y] of [[-67,28+pitch],[-67,-21],[57,35+pitch],[49,-45]]) {
     m.box("252930",...local(x*sign,y),-7.2,7,7,1.4,3.45)
   }
 }

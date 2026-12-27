@@ -2,9 +2,12 @@ import { keyModel } from "./Key"
 import React from "react"
 
 export type Hand = "left" | "right"
-const pitch = 19.05
+export const pitch = 19.05
 const heights = [23, 24, 29, 32, 30, 27]
-const thumbs = [
+// SW25 is the inner key below the controller. SW26–29 form the thumb fan.
+const auxiliary = [
+  { x: 53, y: -13.5, tilt: 0 },
+  { x: 3 - pitch, y: -32, tilt: 0 },
   { x: 3, y: -32, tilt: 0 },
   { x: 24, y: -34.5, tilt: -12 },
   { x: 45, y: -41, tilt: -24 },
@@ -12,12 +15,12 @@ const thumbs = [
 
 export function positions(hand: Hand) {
   const mirror = hand === "left" ? 1 : -1
-  const fingers = [0, 1, 2].flatMap(row =>
+  const fingers = [0, 1, 2, 3].flatMap(row =>
     heights.map((top, col) => ({
-      x: col * pitch - 63, y: top - row * pitch, tilt: 0, row, col,
+      x: col * pitch - 63, y: top + (1 - row) * pitch, tilt: 0, row, col,
     })),
   )
-  return fingers.concat(thumbs.map((p, i) => ({ ...p, row: 3, col: i + 3 })))
+  return fingers.concat(auxiliary.map((p, i) => ({ ...p, row: 4, col: i + 1 })))
     .map(p => ({ ...p, x: mirror * p.x, tilt: mirror * p.tilt }))
 }
 

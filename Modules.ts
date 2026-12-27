@@ -78,11 +78,11 @@ export function oled() {
 
 export function touchpad() {
   const m = new Solid()
-  // J1 is at (-54, 4). Offset the 43 x 40 mm surface toward the split,
+  // J1 is at (-54, 23.05). Offset the 43 x 40 mm surface toward the split,
   // leaving the radio and the thumb cluster visible.
   pins(m,5,0,0,5.5)
   m.box("485564",-9,-5.5,5.5,32,14,1.8,1.4)
-  const x=-18, y=-14
+  const x=-28, y=-5
   m.loft("374153",x,y,[[7.3,42,39,3],[8.1,43,40,3.5],[9,43,40,3.5],[9.5,42.35,39.35,3.3]])
   m.box("192431",x,y,9.5,41.7,38.7,.2,3.05)
   // Subtle contour lines on the touch surface.

@@ -2,6 +2,10 @@ import { Solid } from "./Solid"
 
 // Single-line legends on a 3 x 5 grid. Each pair of digits is a point.
 const glyphs: Record<string,string> = {
+  "0":"001020240400 0024", "1":"031410 0020", "2":"042422020020",
+  "3":"04242000 1222", "4":"040222 2420", "5":"240402222000",
+  "6":"240400202202", "7":"042410", "8":"0004242000 0222", "9":"002024040222",
+  "[":"24040020", "]":"04242000",
   A:"0003142320 0222", B:"00041423221202 12212000", C:"240403010020",
   D:"00041423211000", E:"24040020 0212", F:"000424 0212",
   G:"2404030100202212", H:"0400 2202 2420", I:"0424 1410 0020",
@@ -15,13 +19,13 @@ const glyphs: Record<string,string> = {
   "+":"0222 1410", "#":"0020240400", "_":"0121", "!":"1412 1011",
 }
 const legends = {
-  left: "< Q W E R T # A S D F G ^ Z X C V B - _ >",
-  right: "< P O I U Y ' - L K J H ! / . , M N + _ =",
+  left: "# 1 2 3 4 5 < Q W E R T # A S D F G ^ Z X C V B [ ^ - _ >",
+  right: "< 0 9 8 7 6 < P O I U Y ' - L K J H ! / . , M N ] ^ + _ =",
 }
 
 export function keyModel(hand: "left" | "right", index: number) {
   const m = new Solid()
-  const accent = index === 19
+  const accent = index === 27
   const shell = accent ? "ffbe24" : "303743"
   const ink = accent ? "252938" : "ecefe9"
   // Choc-style switch, underside socket, stem and retention pins.
